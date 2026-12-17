@@ -717,6 +717,23 @@ export const APPLIANCE_FAQS: Record<string, ApplianceFaq[]> = {
         "Poco. Toda la electricidad que consume acaba convertida en calor, pero con 150 W apenas templa una estancia; un radiador pequeño de 1.000 a 1.500 W tiene entre siete y diez veces más. Además, el agua que se evapora de la ropa aumenta la humedad del aire, así que conviene ventilar al terminar o usar un deshumidificador.",
     },
   ],
+  "patinete-electrico": [
+    {
+      question: "¿Cuánto cuesta cargar un patinete eléctrico?",
+      answer:
+        "Multiplica los kWh de una carga completa por tu precio. En el ejemplo, 0,5 kWh por carga son unos 0,13 € a 0,25 €/kWh, y doce cargas al mes suman 6 kWh, unos 1,50 €. Una batería más grande o un precio más alto suben la cifra en proporción.",
+    },
+    {
+      question: "¿Cómo sé cuántos kWh tiene la batería de mi patinete?",
+      answer:
+        "Busca los Wh en la batería o el manual. Si solo aparecen voltios (V) y amperios hora (Ah), multiplícalos: 36 V × 10 Ah = 360 Wh = 0,36 kWh. Del enchufe sale algo más, porque el cargador pierde parte de la energía en calor.",
+    },
+    {
+      question: "¿Sale más barato que ir en coche o en transporte público?",
+      answer:
+        "En electricidad, cada carga cuesta céntimos, muy por debajo del combustible de un coche para el mismo trayecto. Pero el coste total incluye el precio del patinete, el desgaste de la batería, las ruedas y el seguro si lo contratas; la calculadora solo mide la parte eléctrica.",
+    },
+  ],
   "luces-de-navidad": [
     {
       question: "¿Cuánto gastan las luces de Navidad en toda la temporada?",

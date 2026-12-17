@@ -198,6 +198,7 @@ const relatedApplianceSlugs: Record<string, string[]> = {
   "robot-de-cocina": ["placa-de-induccion", "vitroceramica", "horno"],
   "tendedero-electrico": ["secadora", "deshumidificador", "lavadora"],
   "luces-de-navidad": ["bombilla-led", "televisor", "router-wifi"],
+  "patinete-electrico": ["coche-electrico", "cargador-movil", "ordenador-portatil"],
 };
 
 export function getRelatedAppliances(item: Appliance, limit = 3) {
@@ -2367,6 +2368,58 @@ const applianceSeeds: ApplianceSeed[] = [
       "IDAE — Guía práctica de la energía (contexto de eficiencia; no origen del ejemplo)",
     sourceUrl:
       "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable",
+    showLabelGuide: false,
+  },
+  {
+    slug: "patinete-electrico",
+    indexable: true,
+    updatedAt: "2026-12-17",
+    name: "Patinete eléctrico",
+    articleName: "un patinete eléctrico",
+    seoTitle: "Cuánto cuesta cargar un patinete eléctrico en casa",
+    category: "Movilidad",
+    calculation: {
+      method: "cycle",
+      kwhPerCycle: 0.5,
+      cycles: 12,
+      cyclePeriod: "month",
+      pricePerKwh: DEFAULT_ELECTRICITY_PRICE,
+    },
+    shortDescription:
+      "Calcula el coste de cada carga completa y del mes a partir de la batería de tu patinete y tu precio de la luz.",
+    intro:
+      "Un patinete eléctrico tiene una batería pequeña comparada con la de un coche, así que cada carga completa cuesta céntimos. Para calcularlo necesitas la energía que sale del enchufe en cada carga: la capacidad de la batería en vatios hora más lo que se pierde en el cargador. Aquí cada «ciclo» es una carga completa desde casi vacía.",
+    range:
+      "La capacidad suele figurar en la batería, el manual o la ficha técnica en Wh. Si solo indica voltios y amperios hora, multiplícalos: 36 V × 10 Ah son 360 Wh, es decir, 0,36 kWh. El enchufe entrega algo más que eso porque el cargador tiene pérdidas.",
+    caveat:
+      "El ejemplo educativo editable supone 0,5 kWh medidos en el enchufe por carga completa y doce cargas al mes, 6 kWh mensuales. Es un supuesto para una batería de unos 400 Wh más pérdidas, no un dato de ningún modelo concreto: mide tu caso con un medidor de enchufe.",
+    tips: [
+      "Desenchufa el cargador cuando termine la carga: algunos siguen consumiendo un poco en espera.",
+      "Carga en las horas más baratas de tu tarifa si tienes discriminación horaria; un patinete se carga en pocas horas.",
+      "Mantén las ruedas con la presión correcta: con poca presión gastas más batería por kilómetro.",
+    ],
+    factors: [
+      {
+        title: "Capacidad de la batería",
+        text: "Es el dato que manda. Una batería de 300 Wh y otra de 600 Wh, ambas cargadas desde vacías, piden aproximadamente el doble de energía una que otra.",
+      },
+      {
+        title: "Cuánto la vacías",
+        text: "Si cargas cuando queda la mitad, cada carga consume la mitad. Cuenta cargas completas equivalentes: dos medias cargas son un ciclo.",
+      },
+      {
+        title: "Peso, cuestas y frío",
+        text: "Más peso, más pendiente, más velocidad y temperaturas bajas reducen la autonomía, así que necesitas cargar más a menudo para hacer los mismos kilómetros.",
+      },
+    ],
+    sourceTitle:
+      "IDAE — Guía práctica de la energía (contexto de eficiencia; no origen del ejemplo)",
+    sourceUrl:
+      "https://www.idae.es/guia-practica-de-la-energia-consumo-eficiente-y-responsable",
+    measurement:
+      "Enchufa el cargador a un medidor de enchufe, carga desde casi vacío hasta el final y anota los kWh: ese es tu kWh por ciclo.",
+    cycleNote:
+      "Aquí un ciclo es una carga completa medida en el enchufe. Si conoces tus kilómetros y la autonomía real, divide los kilómetros del mes entre la autonomía para estimar las cargas.",
     showLabelGuide: false,
   },
   {

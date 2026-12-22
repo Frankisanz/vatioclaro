@@ -895,6 +895,14 @@ export const editorialGuides: EditorialGuide[] = [
     ],
     related: [
       {
+        href: "/calculadora/etiqueta-energetica",
+        title: "Pasar los kWh de tu etiqueta a euros",
+      },
+      {
+        href: "/calculadora/amortizacion",
+        title: "Calcular en cuántos años se amortiza un aparato eficiente",
+      },
+      {
         href: "/consumo",
         title: "Consumo de electrodomésticos",
       },
@@ -1054,6 +1062,10 @@ export const editorialGuides: EditorialGuide[] = [
       },
     ],
     related: [
+      {
+        href: "/guias/compensacion-excedentes-solares",
+        title: "Cómo aparece la compensación de excedentes solares",
+      },
       {
         href: "/guias/horarios-luz-punta-llano-valle",
         title: "Consultar los horarios punta, llano y valle",

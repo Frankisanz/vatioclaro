@@ -11,6 +11,7 @@ import {
   getAppliance,
   getApplianceDirectAnswer,
   getApplianceMetaDescription,
+  getApplianceSeoTitle,
   getApplianceUpdatedAt,
   getRelatedAppliances,
   getRelatedGuideLinks,
@@ -66,8 +67,7 @@ export async function generateMetadata({
   if (!item) return {};
 
   const path = `/consumo/${item.slug}`;
-  const title =
-    item.seoTitle ?? `Cuánto consume ${item.articleName}: coste y calculadora`;
+  const title = getApplianceSeoTitle(item);
   const description = getApplianceMetaDescription(item);
 
   return {

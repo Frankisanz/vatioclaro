@@ -177,6 +177,10 @@ export default function PhantomConsumptionGuidePage() {
             <Link href="/recomendaciones/medidores-consumo-electrico-enchufe">
               medidor de consumo eléctrico de enchufe
             </Link>{" "}
+            o un{" "}
+            <Link href="/recomendaciones/enchufes-inteligentes-medidor-consumo">
+              enchufe inteligente con medidor
+            </Link>{" "}
             y qué límites debes revisar antes de conectarlo.
           </p>
 

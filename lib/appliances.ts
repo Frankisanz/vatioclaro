@@ -105,6 +105,20 @@ export function getApplianceDirectAnswer(item: Appliance) {
 }
 
 /** Meta descripción con las cifras del ejemplo, en menos de 160 caracteres. */
+/** Fichas cuyo ejemplo de coste apenas depende del uso: el importe va en el título. */
+const costInTitleSlugs = new Set(["router-wifi", "congelador"]);
+
+export function getApplianceSeoTitle(item: Appliance) {
+  if (costInTitleSlugs.has(item.slug)) {
+    const result = calculateElectricity(item.calculation);
+    if (result.ok) {
+      return `Cuánto consume ${item.articleName}: unos ${formatCurrency(result.value.cost.month)} al mes`;
+    }
+  }
+
+  return item.seoTitle ?? `Cuánto consume ${item.articleName}: coste y calculadora`;
+}
+
 export function getApplianceMetaDescription(item: Appliance) {
   const result = calculateElectricity(item.calculation);
   if (!result.ok) {
@@ -201,7 +215,34 @@ const relatedApplianceSlugs: Record<string, string[]> = {
   "patinete-electrico": ["coche-electrico", "cargador-movil", "ordenador-portatil"],
 };
 
-export function getRelatedAppliances(item: Appliance, limit = 3) {
+/** Fichas que enlazan a cada aparato, para no dejar ninguna sin enlaces entrantes. */
+function getReverseRelated(slug: string) {
+  return appliances.filter(
+    (candidate) =>
+      candidate.indexable &&
+      candidate.slug !== slug &&
+      (relatedApplianceSlugs[candidate.slug] ?? []).includes(slug),
+  );
+}
+
+/**
+ * Primero las tres relacionadas elegidas a mano; después, las fichas que
+ * enlazan a esta, empezando por las que menos enlaces reciben. Así las páginas
+ * nuevas no dependen solo del índice de /consumo para que Google las encuentre.
+ */
+export function getRelatedAppliances(item: Appliance, limit = 6) {
+  const curated = getCuratedRelatedAppliances(item);
+  const reverse = getReverseRelated(item.slug)
+    .filter((candidate) => !curated.includes(candidate))
+    .sort(
+      (a, b) =>
+        getReverseRelated(a.slug).length - getReverseRelated(b.slug).length,
+    );
+
+  return [...curated, ...reverse].slice(0, limit);
+}
+
+function getCuratedRelatedAppliances(item: Appliance, limit = 3) {
   const configured = (relatedApplianceSlugs[item.slug] ?? [])
     .map((slug) => appliances.find((candidate) => candidate.slug === slug))
     .filter(
@@ -376,6 +417,10 @@ const comparisonGuideLinks: Record<string, RelatedGuideLink[]> = {
   ],
   aerotermia: [
     {
+      href: "/guias/compensacion-excedentes-solares",
+      title: "Compensar excedentes si tienes placas solares",
+    },
+    {
       href: "/guias/radiador-electrico-vs-bomba-calor",
       title: "Comparar bomba de calor y radiador eléctrico",
     },
@@ -400,6 +445,10 @@ const comparisonGuideLinks: Record<string, RelatedGuideLink[]> = {
     {
       href: "/guias/horarios-luz-punta-llano-valle",
       title: "Consultar las horas valle para recargar",
+    },
+    {
+      href: "/guias/compensacion-excedentes-solares",
+      title: "Recargar con placas: cómo se compensan los excedentes",
     },
     {
       href: "/guias/como-entender-factura-luz",
@@ -744,7 +793,6 @@ const applianceSeeds: ApplianceSeed[] = [
     updatedAt: "2026-10-11",
     name: "Router wifi",
     articleName: "un router wifi",
-    seoTitle: "Cuánto consume un router wifi: coste y cálculo",
     category: "Tecnología",
     calculation: {
       method: "power",
@@ -2044,7 +2092,7 @@ const applianceSeeds: ApplianceSeed[] = [
     updatedAt: "2026-11-10",
     name: "Estufa halógena o de cuarzo",
     articleName: "una estufa halógena",
-    seoTitle: "Cuánto consume una estufa halógena o de cuarzo",
+    seoTitle: "Consumo de una estufa halógena o de cuarzo: kWh y coste",
     category: "Climatización",
     calculation: {
       method: "power",
